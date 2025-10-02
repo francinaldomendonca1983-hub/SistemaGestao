@@ -1,0 +1,16 @@
+/* assets/css/style.css */
+body {
+    background-image: url('../images/background.jpg'); /* O '..' volta uma pasta para achar as imagens */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+}
+
+.module-card:hover, .sector-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}

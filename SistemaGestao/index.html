@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Integrado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-900 text-gray-800">
+
+    <div id="login-container" class="min-h-screen flex items-center justify-center bg-gray-900 bg-opacity-70">
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-lg shadow-2xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <img src="assets/images/logo.png" alt="Logo da Empresa" class="mx-auto h-16 mb-4">
+                <h1 class="text-2xl font-bold text-gray-800">Sistema de Gestão</h1>
+                <p class="text-gray-600">Acesse com suas credenciais</p>
+            </div>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-700">Usuário</label>
+                    <input type="text" id="username" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-700">Senha</label>
+                    <input type="password" id="password" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 font-semibold transition-colors">Entrar</button>
+                <p id="login-error" class="text-red-500 text-sm mt-4 text-center"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" class="min-h-screen" style="display: none;">
+        <header class="bg-white/80 backdrop-blur-sm shadow-md sticky top-0 z-50">
+            <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+                <img src="assets/images/logo.png" alt="Logo da Empresa" class="h-12">
+                <div class="flex items-center">
+                    <span class="text-gray-700 mr-4">Bem-vindo(a), <strong id="user-display"></strong>!</span>
+                    <a href="#" onclick="logout()" class="text-sm text-blue-600 hover:underline">Sair</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-6 py-8">
+            <h1 class="text-3xl font-bold text-white mb-8">Dashboard de Setores</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <a href="pages/contratos.html" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Contratos</h3>
+                    <p class="text-gray-600 text-sm">Gestão de contratos, aditivos e solicitações.</p>
+                </a>
+                 <a href="pages/obras.html" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Gestão de Obras</h3>
+                    <p class="text-gray-600 text-sm">RDO, planejamento, relatórios e comissionamento.</p>
+                </a>
+                <a href="pages/rh.html" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">RH & Depto. Pessoal</h3>
+                    <p class="text-gray-600 text-sm">Colaboradores, folha de ponto e pagamento.</p>
+                </a>
+                 <a href="pages/financeiro.html" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Financeiro</h3>
+                    <p class="text-gray-600 text-sm">Contas a pagar/receber e fluxo de caixa.</p>
+                </a>
+                <a href="#" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Engenharia & Orçamentos</h3>
+                    <p class="text-gray-600 text-sm">Projetos, detalhamentos e propostas técnicas.</p>
+                </a>
+                <a href="#" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Suprimentos & Logística</h3>
+                    <p class="text-gray-600 text-sm">Compras, cotações e transporte.</p>
+                </a>
+                <a href="#" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">QSMS</h3>
+                    <p class="text-gray-600 text-sm">Qualidade, Segurança, Meio Ambiente e Saúde.</p>
+                </a>
+                <a href="#" class="sector-card block bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Máquinas e Equipamentos</h3>
+                    <p class="text-gray-600 text-sm">Controle de frota, manutenção e disponibilidade.</p>
+                </a>
+                </div>
+        </main>
+    </div>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('login-form');
+        const loginContainer = document.getElementById('login-container');
+        const appContainer = document.getElementById('app-container');
+        const loginError = document.getElementById('login-error');
+        const userDisplay = document.getElementById('user-display');
+
+        // --- ATENÇÃO: LÓGICA DE LOGIN APENAS PARA DEMONSTRAÇÃO ---
+        const users = {
+            admin: { password: 'admin', role: 'admin' },
+            usuario: { password: '123', role: 'user' }
+        };
+
+        // NOVO: Verifica se o usuário já está logado na sessão atual
+        if (sessionStorage.getItem('loggedInUser')) {
+            const username = sessionStorage.getItem('loggedInUser');
+            userDisplay.textContent = username;
+            loginContainer.style.display = 'none';
+            appContainer.style.display = 'block';
+        }
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            loginError.textContent = '';
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const user = users[username];
+
+            if (user && user.password === password) {
+                // NOVO: Salva o estado de login na memória da sessão
+                sessionStorage.setItem('loggedInUser', username);
+
+                // Mostra o dashboard
+                userDisplay.textContent = username;
+                loginContainer.style.display = 'none';
+                appContainer.style.display = 'block';
+            } else {
+                loginError.textContent = 'Usuário ou senha inválidos.';
+            }
+        });
+    });
+
+    function logout() {
+        // NOVO: Limpa o estado de login ao sair
+        sessionStorage.removeItem('loggedInUser');
+        location.reload();
+    }
+</script>
+</body>
+</html>
